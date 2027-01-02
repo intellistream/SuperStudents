@@ -279,6 +279,27 @@ test('snapshot merges only for display, including late weeks with colliding IDs 
   }
 });
 
+test('same-week additions extend the snapshot without replacing daily notes or reusing evidence IDs',t=>{
+  const root=scratch(t),start='2026-12-21',member={login,report:emptyReport('2027-01')};
+  function record(date,n) {
+    const items=[{text:'工作 '+n,refs:['ref']}];
+    return {...sample(start),monthly:n===1?{...block,items}:null,weeks:[{start,...block,items}],
+      daily:{[date]:'记录 '+n},evidence:{ref:{date,title:'测试',url:'https://github.com/demo/project/pull/'+n}}};
+  }
+  const original=record(start,1),extra=record('2026-12-22',2);
+  archiveReport(login,original,day,root);
+  const dir=archiveReport(login,extra,day,root,start);
+  const report=previousSnapshot(member,day,root);
+  assert.equal(report.weeks.length,1);
+  assert.equal(report.weeks[0].summary,original.weeks[0].summary);
+  assert.deepEqual(report.daily,{...original.daily,...extra.daily});
+  assert.equal(reportClipboard({...member,report},start).count,2);
+  assert.equal(reportClipboard({...member,report},'month').count,2);
+  assert.deepEqual(read(join(dir,'report.json')),original);
+  write(join(dir,start+'.json'),record(start,2));
+  assert.throws(()=>previousSnapshot(member,day,root),/每日记录冲突/);
+});
+
 test('a missed archived week can be added without editing the original archive or active report',t=>{
   const {root,report,archive,run}=checkout(t);
   run('scripts/refresh.mjs');

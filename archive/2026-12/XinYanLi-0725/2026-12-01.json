@@ -1,0 +1,55 @@
+{
+  "month": "2026-12",
+  "monthly": null,
+  "weeks": [
+    {
+      "start": "2026-12-01",
+      "summary": "补充架构图相关 PR 和变更记录。",
+      "items": [
+        {
+          "text": "架构图中补充了模型推理依赖的引擎功能，相关两项 PR 已合并。",
+          "refs": [
+            "650a3f21",
+            "ff895b34",
+            "private-pr-104",
+            "private-pr-103",
+            "b2629149"
+          ]
+        }
+      ]
+    }
+  ],
+  "daily": {},
+  "evidence": {
+    "650a3f21": {
+      "date": "2026-12-04",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/commit/650a3f219fb5f88fb7408be72afa89a9b2dae615",
+      "private": true
+    },
+    "ff895b34": {
+      "date": "2026-12-04",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/commit/ff895b3492c8b83975d41b13e7e53467e37f072f",
+      "private": true
+    },
+    "private-pr-104": {
+      "date": "2026-12-04",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/pull/104",
+      "private": true
+    },
+    "private-pr-103": {
+      "date": "2026-12-04",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/pull/103",
+      "private": true
+    },
+    "b2629149": {
+      "date": "2026-12-04",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/commit/b2629149a5a2b2cfe0b56b9cb13b230e9f5e2a7f",
+      "private": true
+    }
+  }
+}

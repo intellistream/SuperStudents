@@ -84,7 +84,12 @@ export function previousSnapshot({login,report}, day, root=file('archive')) {
   for (const name of names.filter(n=>/^\d{4}-\d\d-\d\d\.json$/.test(n))) {
     const start=name.slice(0,10);
     const extra=readMonth(start,start);
-    if (result.weeks.some(w=>w.start===start)) throw new Error('补记与已有周报冲突 '+start);
+    const existing=result.weeks.find(w=>w.start===start);
+    // Only extend the in-memory view. Never replace archived notes or evidence.
+    if (existing && Object.entries(extra.daily || {}).some(([date,text])=>
+      Object.hasOwn(result.daily || {},date) && result.daily[date]!==text)) {
+      throw new Error('补记与已有每日记录冲突 '+start);
+    }
     const ids=new Map();
     for (const [key,entry] of Object.entries(extra.evidence)) {
       const found=Object.entries(result.evidence).find(([,s])=>s.url.toLowerCase()===entry.url.toLowerCase());
@@ -97,7 +102,11 @@ export function previousSnapshot({login,report}, day, root=file('archive')) {
     }
     const [week]=extra.weeks;
     const items=week.items.map(item=>({...item,refs:item.refs.map(id=>ids.get(id))}));
-    result.weeks.push({...week,items,supplement:true});
+    if (existing) {
+      existing.items.push(...items.map(item=>({...item,text:'补记 · '+item.text})));
+    } else {
+      result.weeks.push({...week,items,supplement:true});
+    }
     result.daily={...extra.daily,...result.daily};
     if (result.monthly) result.monthly.items.push(...items.map(item=>({
       ...item,text:'补记 · '+weekLabel(weekOf(start))+' · '+item.text

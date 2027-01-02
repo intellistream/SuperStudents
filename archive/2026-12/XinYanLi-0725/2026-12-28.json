@@ -1,0 +1,88 @@
+{
+  "month": "2026-12",
+  "monthly": null,
+  "weeks": [
+    {
+      "start": "2026-12-28",
+      "summary": "修复周报采集遗漏，调整推理校验脚本和子进程远程调用注册。",
+      "items": [
+        {
+          "text": "SuperStudents PR #6 已合并。采集器会分页读取已合并 PR 的原始提交，按提交哈希去重，避免压缩合并或变基后漏记贡献。",
+          "refs": [
+            "pr-superstudents-6"
+          ]
+        },
+        {
+          "text": "将五个结果一致性检查脚本改为直接创建会话，核对参数与断言，并通过会话相关单元测试。两项改动均已提交草稿 PR。",
+          "refs": [
+            "private-pr-1327",
+            "private-pr-1328",
+            "e2fb32a3",
+            "56e35cdb"
+          ]
+        },
+        {
+          "text": "补齐子进程启动时的远程调用注册逻辑，本地单元测试通过，修复仍在草稿 PR 中。",
+          "refs": [
+            "private-pr-1330",
+            "99e5e7ab",
+            "a4f69217"
+          ]
+        }
+      ]
+    }
+  ],
+  "daily": {
+    "2026-12-30": "调整五个推理结果校验脚本，补齐子进程的远程调用注册。相关单元测试通过，三个 PR 均为草稿。",
+    "2026-12-28": "修复合并后原始提交漏采的问题，补充分页、去重和跨月测试。"
+  },
+  "evidence": {
+    "pr-superstudents-6": {
+      "date": "2026-12-28",
+      "title": "补采已合并 PR 的原始提交",
+      "url": "https://github.com/intellistream/SuperStudents/pull/6"
+    },
+    "private-pr-1327": {
+      "date": "2026-12-30",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/pull/1327",
+      "private": true
+    },
+    "private-pr-1328": {
+      "date": "2026-12-30",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/pull/1328",
+      "private": true
+    },
+    "e2fb32a3": {
+      "date": "2026-12-30",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/commit/e2fb32a39954b2ab7e35add07280efd2afbaa0c4",
+      "private": true
+    },
+    "56e35cdb": {
+      "date": "2026-12-30",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/commit/56e35cdbdaabc1155f44ec81875e5254c016c54e",
+      "private": true
+    },
+    "private-pr-1330": {
+      "date": "2026-12-30",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/pull/1330",
+      "private": true
+    },
+    "99e5e7ab": {
+      "date": "2026-12-30",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/commit/99e5e7ab4fde47693c23a91ba95f2fa7058bdbfb",
+      "private": true
+    },
+    "a4f69217": {
+      "date": "2026-12-30",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/commit/a4f692170258835b6d4d1ab64bf075e2823e6042",
+      "private": true
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "month": "2026-12",
+  "monthly": null,
+  "weeks": [
+    {
+      "start": "2026-12-14",
+      "summary": "整理推理性能对照，试验统一调度并补充多任务计算图检查。",
+      "items": [
+        {
+          "text": "整理生物序列模型的推理优化报告，分别比较同一设备上的优化前后耗时和不同设备的表现，附输出校验记录。报告已合并。",
+          "refs": [
+            "private-pr-122"
+          ]
+        },
+        {
+          "text": "尝试统一单模型调用和工作流编排，将部分生成与去噪步骤交给调度器执行。相关尝试已关闭，未合并。",
+          "refs": [
+            "private-pr-133",
+            "private-pr-137",
+            "private-pr-138",
+            "aaed02b1",
+            "5614c611",
+            "f9153491",
+            "c296fc36",
+            "9c705630"
+          ]
+        },
+        {
+          "text": "梳理模型共用层和任务适配代码，补充输入来源与结果一致性检查，支持查看多任务计算图。",
+          "refs": [
+            "322750b6",
+            "9edcce08",
+            "d310f828"
+          ]
+        }
+      ]
+    }
+  ],
+  "daily": {
+    "2026-12-14": "整理生物序列模型的推理优化报告，分开记录同设备优化结果和跨设备对照。",
+    "2026-12-17": "尝试统一模型调用和工作流编排，试验由调度器执行生成与去噪步骤。",
+    "2026-12-19": "梳理共享层与任务适配代码，补充多任务计算图和结果一致性检查。"
+  },
+  "evidence": {
+    "private-pr-122": {
+      "date": "2026-12-14",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/pull/122",
+      "private": true
+    },
+    "private-pr-133": {
+      "date": "2026-12-17",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/pull/133",
+      "private": true
+    },
+    "private-pr-137": {
+      "date": "2026-12-17",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/pull/137",
+      "private": true
+    },
+    "private-pr-138": {
+      "date": "2026-12-17",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/pull/138",
+      "private": true
+    },
+    "aaed02b1": {
+      "date": "2026-12-17",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/commit/aaed02b1397d57cc9087f82ac6091c6bdab2746e",
+      "private": true
+    },
+    "5614c611": {
+      "date": "2026-12-17",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/commit/5614c611317740e7f79202d7e0e05d4aeaacda7c",
+      "private": true
+    },
+    "f9153491": {
+      "date": "2026-12-17",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/commit/f9153491ace7562eb2b55d802be41659d6843b27",
+      "private": true
+    },
+    "c296fc36": {
+      "date": "2026-12-17",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/commit/c296fc36395d6cfdc3167eb2e0f7ede21afc8ff7",
+      "private": true
+    },
+    "9c705630": {
+      "date": "2026-12-17",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/commit/9c70563015f3881d4dd66cae4baac9a28fe7783d",
+      "private": true
+    },
+    "322750b6": {
+      "date": "2026-12-19",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/commit/322750b61ccb75c6099543dc4b3fb4aa18519e79",
+      "private": true
+    },
+    "9edcce08": {
+      "date": "2026-12-19",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/commit/9edcce08da18d58eb389ae0a9dcfc66b9bfecde8",
+      "private": true
+    },
+    "d310f828": {
+      "date": "2026-12-19",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/commit/d310f82807aaa765feaaf34d6e6b8255ca91a945",
+      "private": true
+    }
+  }
+}

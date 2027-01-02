@@ -1,0 +1,29 @@
+{
+  "month": "2026-12",
+  "monthly": null,
+  "weeks": [
+    {
+      "start": "2026-12-07",
+      "summary": "调整工作流的化学有效性检查并验证相关测试。",
+      "items": [
+        {
+          "text": "调整科学计算工作流中的化学有效性检查，工作流单元测试通过，相关 PR 仍为草稿。",
+          "refs": [
+            "private-pr-119"
+          ]
+        }
+      ]
+    }
+  ],
+  "daily": {
+    "2026-12-11": "调整工作流中的化学有效性检查，相关单元测试通过。"
+  },
+  "evidence": {
+    "private-pr-119": {
+      "date": "2026-12-11",
+      "title": "私有仓库记录",
+      "url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm/pull/119",
+      "private": true
+    }
+  }
+}
